@@ -646,4 +646,373 @@ ip addr
 
 启动vnc客户端，设置链接
 
+![img](https://pic4.zhimg.com/80/v2-e3d08a5dd0546c7a1b2953cc932a9ffb_720w.webp)
+
+截图体验
+
+Deepin Scrot 是基于终端的一个较新的截图工具。一般自带于 Linux 发行版中。如果需要自行安装，可以执行以下命令
+
+```text
+sudo apt-get install scrot
+```
+
+注意scrot必须基于桌面终端下载，不能基于ssh远程终端下载，否则：
+![img](https://pic2.zhimg.com/80/v2-58b916efeab8e9ce5cdcd6bab3966641_720w.webp)
+
+截屏
+
+获取整个屏幕的截图：
+
+```text
+scrot myimage.png
+```
+
+![img](https://pic2.zhimg.com/80/v2-813890f477744a1d6193a58156c48415_720w.webp)
+
+获取屏幕某一区域的截图：
+
+```text
+scrot -s myimage.png
+```
+![img](https://pic3.zhimg.com/80/v2-4f4dd87353219bd38a979fc77e592de6_720w.webp)
+
+此时用鼠标拖拽截图会显示拖拽过程的阴影，效果不佳。
+
+### 浏览器体验
+
+#### Chromium体验
+
+![image-20240711161649238](C:\Users\96232\AppData\Roaming\Typora\typora-user-images\image-20240711161649238.png)
+
+Meles内置了Chromium浏览器
+
+##### cn.bing
+
+![image-20240711162140849](https://github.com/user-attachments/assets/464f3079-fd68-4e14-b973-914e5c657724)
+
+在线视频
+![image-20240711164404621](https://github.com/user-attachments/assets/7d8d713e-25e7-4192-bfeb-f78383d491e5)
+
+
+##### nginx体验
+
+###### 安装nginx
+
+```text
+sudo apt-get install nginx
+```
+
+![img](https://pic3.zhimg.com/80/v2-c4c39dfff3edce6c7fb82b3c09da6362_720w.webp)
+
+
+###### 编写html
+
+```text
+vim /var/www/html/index.nginx-debian.html
+```
+
+![img](https://pic1.zhimg.com/80/v2-f679268c833d06e73eca96ac725946ac_720w.webp)
+
+###### 查看开发板的ip
+
+```text
+ip addr
+```
+
+###### 在浏览器输入IP
+
+![image-20240711202059808](https://github.com/user-attachments/assets/5a148412-4d36-4a2e-804c-afd1ab288a9f)
+
+
+#### Firefox体验
+
+##### 安装
+
+```text
+sudo apt-get install firefox
+```
+
+![img](https://pic3.zhimg.com/80/v2-a5437eef952c91d8ffa4bc6cd73bc07a_720w.webp)
+
+设置快捷方式
+![image-20240711205023797](https://github.com/user-attachments/assets/5c50632b-41d8-4a1a-9492-b45a2a06a3a1)
+
+
+![image-20240711205104533](https://github.com/user-attachments/assets/ae716d49-93f3-48f8-aebb-694028b8145d)
+
+![image-20240711210810883](https://github.com/user-attachments/assets/f7cf4aff-3217-45f1-a73f-4c5a5067b227)
+
+### hunderbird体验
+
+安装
+
+`sudo apt-get install thunderbird`
+
+![image-20240711211155498](https://github.com/user-attachments/assets/97b68d98-8ddb-4c8a-9c2c-3aa22817bb49)
+
+
+![image-20240711211255665](https://github.com/user-attachments/assets/77319455-f243-4883-a132-27795c111037)
+
+
+## 开发者体验
+
+#### python体验
+
+![image-20240711211644177](https://github.com/user-attachments/assets/fd4eb777-0e83-46e8-9124-47fb9ea8d17a)
+
+如果需要安装Python包，则使用：sudo apt install python3-XXX 
+
+比如安装pyserial包：sudo apt install python3-serial 即可
+
+
+#### C/C++体验
+
+##### 编译一个“Hello world”
+
+###### 安装gcc/g++
+
+```text
+sudo apt update
+sudo apt install gcc
+sudo apt install g++
+```
+
+![img](https://pic1.zhimg.com/80/v2-4c35ea33082686026eaaae721dbb219c_720w.webp)
+
+###### 测试一段c代码
+
+```text
+#include <stdio.h>
+
+int main()
+{
+        printf("hello, world\n");
+        return 0;
+}
+```
+
+###### 编译执行
+
+```text
+gcc -g hello.c -o hello
+./hello
+```
+
+![img](https://pic1.zhimg.com/80/v2-f43b315c8acedd1a3dc8af1c0315a998_720w.webp)
+
+###### 测试C++代码
+
+###### hello.cpp
+
+```text
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    cout << "Hello, World!\n";
+    return 0;
+}
+```
+
+###### 编译执行
+
+```text
+g++ -g hello.cpp -o hello
+./hello 
+```
+
+![img](https://pic3.zhimg.com/80/v2-8be144225c0835687c70e7889333a05a_720w.webp)
+
+## openMPI体验
+
+### 前言
+
+OpenMPI是一个开源的消息传递接口（Message Passing Interface，MPI）的实现，用于并行计算。它允许多个计算节点之间进行通信和数据交换，从而实现分布式计算。这里介绍OpenMPI的安装和基本使用。安装是后续的分子对接虚拟筛选以及分子动力学研究的准备工作。
+
+OpenMPI（Open Message Passing Interface）是一个开源的并行计算库，用于在集群计算环境中进行并行计算。它采用消息传递编程模型，可以在多个计算节点之间进行高效的数据通信和同步操作。
+
+OpenMPI支持多种并行计算的应用场景，包括科学计算、机器学习、数据分析等。它提供了一组丰富的函数接口，可以实现进程间的消息传递和同步操作。用户可以通过调用这些函数来编写并行程序，利用集群中的多个计算节点进行并行计算。
+
+OpenMPI的设计目标是提供一个高性能、可扩展、可移植的并行计算库。它可以在各种操作系统和硬件平台上运行，并具有良好的可移植性。OpenMPI支持多种传输协议，包括TCP/IP、InfiniBand、Myrinet等，可以适应不同的网络环境。
+
+OpenMPI还提供了一些高级功能，如动态进程管理、进程互操作等。动态进程管理允许用户在运行时动态添加或删除计算节点，从而实现动态扩展计算资源。进程互操作允许不同的并行计算库之间进行互操作，实现资源共享和任务协同。
+
+总之，OpenMPI是一个功能强大的并行计算库，可以帮助用户更好地利用集群计算资源进行并行计算。它是科学计算和大规模数据处理领域的重要工具，被广泛应用于各种科学研究和工程实践中。
+
+OpenMPI官网：[[https://www.open-mpi.org](https://link.zhihu.com/?target=https%3A//www.open-mpi.org)](https://link.zhihu.com/?target=https%3A//www.open-mpi.org)
+
+
+
+### 1、下载OpenMPI
+
+```text
+wget https://download.open-mpi.org/release/open-mpi/v4.1/openmpi-4.1.5.tar.gz
+```
+
+### 2、解压
+
+```text
+tar -xzvf openmpi-4.1.5.tar.gz
+```
+
+### 3、构建
+
+```text
+./configure --enable-mpi-cxx
+//--enable-mpi-cxx 指定可以编译c++
+//考虑到后续涉及的sudo权限问题，可以添加 ./configure --prefix=/home/ubuntu/bins/nginx 类似这种，不要指定到/usr/local/share
+```
+
+### 4、编译源码&安装
+
+```text
+cd openmpi-4.1.5  
+make -j32  //32对应你想使用的线程数
+sudo make install  //如果在3中指定了路径，可以考虑不加sudo
+```
+
+### 5、查看openMPI是否安装成功
+
+```text
+mpicc --version
+```
+
+结果提示libopen-pal出现错误：
+
+![img](https://pic4.zhimg.com/80/v2-f6b66a855d805002186b82db9330a657_720w.webp)
+
+安装libopen-pal
+
+```text
+sudo apt install libopenblas-dev
+//测试
+mpicc --version
+mpirun --version
+```
+
+![img](https://pic1.zhimg.com/80/v2-dd58fce3034ab47d2098d20767d92dcc_720w.webp)
+
+OpenMPI提供了不少的示例代码供我们测试，涵盖了C、C++。
+
+![img](https://pic1.zhimg.com/80/v2-d8e5ddf9f121ce57beb4575787e0ed70_720w.webp)
+
+### 6、编译 “example”下所有的例子
+
+```text
+make -j32
+```
+
+![img](https://pic2.zhimg.com/80/v2-e28b0fe1f4074ba1fdbf0c32ce4e3825_720w.webp)
+
+### 7、编译
+
+mpirun [[1\]](https://zhuanlan.zhihu.com/p/706615536#ref_1)
+
+```text
+mpicc ring_c.c -o ring_c
+mpirun -np 16 ring_c
+```
+
+此时报错
+
+![img](https://pic3.zhimg.com/80/v2-38cc5f7e381faa924e2f3ccb181fa99a_720w.webp)
+
+
+
+```text
+mpirun --oversubscribe -np 16 ring_c
+```
+
+![img](https://pic2.zhimg.com/80/v2-3f37b96c5fd6ca182ae8a5ac1a135f39_720w.webp)
+
+### 8、尝试编译c++程序
+
+```text
+mpicxx ring_cxx.cc -o ring_cxx
+examples$ mpirun --oversubscribe -np 16 ring_cxx
+```
+
+![img](https://pic3.zhimg.com/80/v2-6b7e46e6dfb403b5af0790004d7d9d8e_720w.webp)
+
+## WPS体验
+
+### 下载编译box64
+
+`git clone https://github.com/ptitSeb/box64`
+`cd box64`
+`mkdir build`
+
+`cd build `
+
+cmake .. -D RV64=1 -D CMAKE_BUILD_TYPE=RelWithDebInfo
+`make -j4`  
+`sudo make install`
+`sudo systemctl restart systemd-binfmt`
+
+缺少cmake
+
+![image-20240712143304681](https://github.com/user-attachments/assets/09e30b39-91ee-47af-934c-92df9255cd78)
+
+执行完`make -j4`
+
+此处会卡一阵时间，需要耐心等待。
+
+![image-20240712151158225](https://github.com/user-attachments/assets/503a86ad-b8c6-405a-9d85-3e3bbb046553)
+
+### 安装wps包
+
+从wins拷贝wps（此处是后期补充完整的wps）
+
+ [[wps.zip](file:///F:/%5Cmilk-v%5Cwps.zip)](F:\milk-v\wps.zip) 
+
+解压
+
+unzip  wps.zip
+
+### 执行
+
+进入/opt目录下
+
+#### wpp
+
+`box64 /home/debian/kingsoft/wps-office/office6/wpp`
+
+其中wps 是 word，wpp 是 ppt，et 是 excel。在这里要注意路径
+
+如果使用ssh，会卡在
+
+![image-20240712162913565](https://github.com/user-attachments/assets/632238c6-bdbd-4f55-998a-95cd21303b52)
+
+使用vnc，则
+![image-20240712170400608](https://github.com/user-attachments/assets/a3fea468-ddcd-4c65-9721-d58f978b24b5)
+
+![image-20240712163259643](https://github.com/user-attachments/assets/e13af03e-7249-4501-93dd-52760fc017d6)
+
+![image-20240712164810047](https://github.com/user-attachments/assets/f120b6b4-9089-4feb-8426-763f89b5edf3)
+
+![image-20240712164918903](https://github.com/user-attachments/assets/071833d1-c647-4e88-9bd9-6c8147453903)
+
+#### wps
+
+`box64 /home/debian/kingsoft/wps-office/office6/wps`
+
+![image-20240712165654126](https://github.com/user-attachments/assets/65039566-3456-4143-ac0c-4362dbfe67f6)
+
+#### et
+
+`box64 /home/debian/kingsoft/wps-office/office6/et`
+
+![image-20240712170400608](https://github.com/user-attachments/assets/56285c01-e2fd-4044-9a3e-cb16ae4d5d07)
+
+
+
+
+
+
+
+
+
+
+
 
