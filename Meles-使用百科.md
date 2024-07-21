@@ -208,3 +208,442 @@ Meles 配备 40pin GPIO 接口，与市面上大多数传感器应用接口兼�
 USB 串口模块的引脚定义如下：
 
 给出常见的两种种串口模块示意图
+
+![image-20240717222143135](https://github.com/user-attachments/assets/95ac170b-237b-47a6-a5fa-002ef5344b88)
+
+根据下表连接 USB 串口模块和 Meles，不要连接红线
+
+| Milk-V Meles |<--->|USB串口模块|
+|-----|----| -----|
+| GND(pin6) |<--->| 黑线 |
+| TX(pin8) |<--->| 白线 |
+| RX(pin10) |<--->| 绿线 |
+
+该串口模块已经集成了四种引脚，相对来说，使用简单。此外还有一种串口模块
+![image-20240717222348160](https://github.com/user-attachments/assets/8255b679-76ce-4fba-9f47-ce9181172c3c)
+
+此模块有8个引脚，此处只需要记住3种即可：tx\rx\gnd.
+
+注意该模块没有集成线路，需要开发者通过杜邦线将串口模块与开发板相连。
+
+烧录有两种形式，eMMC口烧录和SD卡烧录。
+
+### SD卡烧录
+
+#### 前期准备
+
+- Meles 和电源适配器--此处建议使用电脑电源
+- 带有 Bootloader 的 SPI Nor Flash，并焊接在开发板上s
+- 大于16GB，等级 class10 或更高的 MicroSD 卡、读卡器
+- 运行 Windows、Linux 或 MacOS 的PC/笔记本电脑
+
+**以下过程以Windows电脑作为平台示范：**
+
+#### 安装烧录工具
+
+从 Balena 官网获取烧录工具 BalenaEtcher，https://etcher.balena.io/
+![img](https://pic3.zhimg.com/80/v2-f07423aaaaf77893ee689170d013c8b2_720w.webp)
+
+从 GitHub 获取解压工具 7-Zip，https://github.com/mcmilk/7-Zip
+
+#### 下载镜像
+
+从以下链接下载 Meles 的系统镜像， https://mirror.iscas.ac.cn/revyos/extra/images/meles/20240601/sdcard-meles-20240601_180943.img.zst
+
+读卡器读卡
+
+![img](https://pic3.zhimg.com/80/v2-da6128ffff70de2b48a3bdcd1f613d4a_720w.webp)
+
+![img](https://pic1.zhimg.com/80/v2-ced8f4d805e60a503691f4abb65b8678_720w.webp)
+
+![img](https://pic1.zhimg.com/80/v2-9b1db9948ea787b8c1f028f104ecdc48_720w.webp)
+
+将SD卡插入Melses
+
+![img](https://pic1.zhimg.com/80/v2-7c89bc5cd88e6d775638bb96d8aa1584_720w.webp)
+
+插上type C电源线&接上HDMI线
+
+![img](https://pic2.zhimg.com/80/v2-cdb6c3fec4953054250676beac25e329_720w.webp)
+
+烧录成功后显示 "烧录完成!"。现在已经成功地将镜像安装到 MicroSD 卡中。
+
+#### 点亮
+
+![img](https://pic1.zhimg.com/80/v2-72d6c67dfc196c28b2b38ed52b1e8ac8_720w.webp)
+
+### 安装镜像到 SPI Nor Flash
+
+
+
+Meles 开发板上有一个 SPI nor Flash[^8]。它被用来存放 Bootloader[^9]，以实现引导系统启动和 SoC 下载模式，Soc 本身不支持 从 Micro SD 卡或 USB 等其他储存介质启动。
+
+**前提**：当更换了全新的 SPI Nor Flash 或者固件损坏时，此时可能需要为其烧写镜像，这时可以采用串口的方式烧录。
+
+#### 通过串口为 SPI Nor Flash 烧写镜像
+
+必要准备
+
+- Meles 和电源适配器--此处建议采用笔记本电源
+- Meles 的 Bootloader
+- 镜像烧录软件
+- USB to TTL 串口模块[^10]
+- 安装有 Ubuntu 的电脑--该wiki基于Ubuntu24.04
+
+安装 yoctools
+
+` sudo pip install yoctools -U`
+
+检查软件版本
+
+`$ yoc --version`
+
+此时报错：
+![img](https://pic1.zhimg.com/80/v2-1787d69f5e6f1deec874eb0ac55a85fa_720w.png?source=d16d100b)
+
+
+#### 改用虚拟环境
+
+目前如果参考官方教程，会出现一个情况：因为 Ubuntu 24.04 LTS 等最新的系统默认是 Python 3.12，而在安装 yoctools 的时候，会带起来 SCons 这个 python module 依赖，但 SCons 使用的 imp 在 Python 3.12 被 deprecated 了: https://stackoverflow.com/questions/77401730/modulenotfounderror-no-module-named-imp
+
+所以需要手动起来一个 Python 3.11 的环境。
+
+Ubuntu 24.04 LTS 下可以使用 Deadsnakes PPA: https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa
+```
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+sudo apt install python3.11
+
+```
+下载烧录软件
+
+` wget https://github.com/milkv-meles/thead-bin/raw/main/image-writer/iw-single-line.bin`
+
+下载镜像--对应官方镜像资料：[[20240601](https://mirror.iscas.ac.cn/revyos/extra/images/meles/20240601/)](https://mirror.iscas.ac.cn/revyos/extra/images/meles/20240601/)
+
+8g版meles对应镜像
+
+`wget https://mirror.iscas.ac.cn/revyos/extra/images/meles/20240601/u-boot-with-spl-meles.bin`
+
+4g版meles对应镜像
+
+`wget https://mirror.iscas.ac.cn/revyos/extra/images/meles/20240601/u-boot-with-spl-meles-4g.bin`
+
+下载zero镜像
+
+`wget https://github.com/milkv-meles/thead-bin/raw/main/image-writer/zero-1m.img`
+
+#### 将 Bootloader 写入 SPI Nor Flash
+
+##### 步骤 1： 使用 cct 工具检查可用设备
+
+下载cct工具
+
+`sudo apt install cct`
+
+此时需要考虑cct的具体安装位置，采用`whereis cct`进行查询
+
+运行下列命令，/dev/ttyUSB0 是 USB 串口模块在电脑上的对应设备文件。
+
+`sudo cct list -u /dev/ttyUSB0`
+
+需要注意：cct的路径需要事先查询，其次/dev/ttyUSB0只是常规的对应设备名称，并不是标准情况，需要具体查询。
+
+查询方式：
+
+`ls /dev/tty*`
+
+![img](https://pica.zhimg.com/80/v2-7dbc8a559ca3c343ce7020e109c3c5b0_720w.png?source=d16d100b)
+
+可以通过插拔串口模块，确定对应的设备名称。
+
+![image-20240717221321273](https://github.com/user-attachments/assets/d18c516c-2f38-4ffa-b1a3-0507d54ebacb)
+
+此处输出的日志 （1）“Wait ......” 代表 cct 程序正在等待 Meles 响应，而 Meles 只会在进入到下载模式的瞬间相应。
+
+不要关闭终端，并忽略打印的日志并直接前往步骤 2。
+
+##### 步骤 2: 启动 Meles 到下载模式
+
+- Meles 关机并下电
+- 将 USB to TTL 串口模块连接到 Meles 调试接口
+- 按住下载按钮
+- 插入电源适配器让 Meles 上电
+- 松开下载按钮
+- 检查设备
+
+此时（2）代表打印的存储器列表。
+
+## RevyOS 
+
+Meles RevyOS 是一个易于使用的桌面系统。在使用 Meles RevyOS 时，您会发现它在音频、视频、互联网、BT、AI等方面表现良好。
+
+RevyOS 是一个基于Linux的操作系统，它以提供高度定制化和用户友好的体验为目标。RevyOS 旨在为用户带来一个既稳定又易于使用的系统，同时保持开源社区的开放性和灵活性。以下是RevyOS的一些特点：
+
+1. **开源和免费**：作为一个基于Linux的操作系统，RevyOS是完全开源的，这意味着用户可以自由地使用、修改和分发它。
+2. **定制化**：RevyOS允许用户根据自己的需求定制操作系统，包括界面、功能和性能设置。
+3. **用户友好**：尽管提供了高度的定制性，RevyOS也注重用户体验，使得即使是初学者也能容易上手。
+4. **安全性**：Linux内核以其稳定性和安全性而闻名，RevyOS继承了这些特性，并可能进一步强化安全措施。
+5. **社区支持**：作为开源项目，RevyOS拥有一个活跃的社区，用户可以从中获得帮助和支持。
+6. **多平台支持**：RevyOS可能支持多种硬件平台，从而允许用户在不同的设备上使用它。
+7. **持续更新**：作为一个活跃的项目，RevyOS会定期接收更新，包括安全补丁、新功能和性能改进。
+
+### 登录
+
+- User Name: **debian**
+- password : **debian**
+
+![img](https://pic3.zhimg.com/80/v2-ad2f8c9626fe1f8ed2ee8d39bfab3b32_720w.webp)
+
+**当前版本** revyos-meles 5.10.113
+
+![img](https://pic1.zhimg.com/80/v2-2154df48aa06bc1584c49f9708efeb18_720w.webp)
+
+**注意**：reboot命令效果暂时无法体现（长达5分钟时间没有看到重启
+
+### 网络连接
+
+首先连接网线到 Meles 的网口
+
+- 当未连接网线时检查网络状态
+
+![ethernet-disconnect](https://milkv.io/zh/assets/images/ethernet-disconnect-3f7560b51836ceb9f7f4c3fdb5b25e1b.webp)
+
+当连接网线时检查网络状态
+
+![ethernet-connect](https://milkv.io/zh/assets/images/ethernet-connect-eadf665dd36fa24a38fec6b9e5970eda.webp)
+
+### WiFi连接
+
+- 单击右上角的图标以查看无线网络
+![image-20240711153136645](C:\Users\96232\AppData\Roaming\Typora\typora-user-images\image-20240711153136645.png)
+
+点击连接
+
+![image-20240711154112992](https://github.com/user-attachments/assets/97665500-848f-4583-9114-94e8b0f22a75)
+
+
+选择“Available networks”，选中所需要的连接的WiFi。输入密码
+
+![image-20240711152752104](C:\Users\96232\AppData\Roaming\Typora\typora-user-images\image-20240711152752104.png)
+
+![image-20240711153000881](https://github.com/user-attachments/assets/dbfb8ac8-05e1-4f3d-8787-21fd6d2c2ca2)
+
+### 蓝牙连接
+
+蓝牙链接
+
+首先需要通过在命令行中输入以下命令来启用蓝牙。
+
+- 需要以 **`root`** 权限执行。
+- 输入 **`vim bt_enable.sh`** 命令来打开 vim 编辑器。
+- 参考[[RevyOS | Milk-V (milkv.io)]
+
+![img](https://pic1.zhimg.com/80/v2-588e52cb433120c6a9ede022e825d4f4_720w.webp)
+
+
+`vim bt_enable.sh`
+
+```text
+echo 509 > /sys/class/gpio/export
+echo out > /sys/class/gpio/gpio509/direction
+echo 0 > /sys/class/gpio/gpio509/value
+sleep 2
+echo 1 > /sys/class/gpio/gpio509/value
+sleep 1
+
+brcm_patchram_plus --enable_hci --no2bytes --tosleep 200000 --baudrate 115200 --patchram  /lib/firmware/brcm/BCM4345C5.hcd /dev/ttyS4 &
+```
+
+给文件添加权限
+
+```text
+chmod +x bt_enable.sh
+```
+
+执行脚本，此时报错（于2024.7.7）
+
+![img](https://pic4.zhimg.com/80/v2-777022837dd761a586ee3ba069cc6e37_720w.webp)
+
+其中第一个错误是重复执行了脚本，重启即可。
+
+第二个报错暂未解决。
+
+#### 解决办法：
+
+**前提：当前revyos版本**5.10.113
+
+引入新的brcm_patchram_plus
+
+ [[brcm_patchram_plus(1)](file:///F:/%5Cweixin%5CWeChat%20Files%5Cwxid_ovklqsu438xr21%5CFileStorage%5CFile%5C2024-07%5Cbrcm_patchram_plus(1))](F:\weixin\WeChat Files\wxid_ovklqsu438xr21\FileStorage\File\2024-07\brcm_patchram_plus(1)) 
+
+对其赋予权限，并执行
+
+`sudo apt update
+sudo apt upgrade
+
+chmod +x brcm_patchram_plus 
+./brcm_patchram_plus`
+
+修改原脚本
+
+`echo 445 > /sys/class/gpio/export
+echo out > /sys/class/gpio/gpio445/direction
+echo 0 > /sys/class/gpio/gpio445/value
+sleep 2
+echo 1 > /sys/class/gpio/gpio445/value
+sleep 1
+
+/home/debian/brcm_patchram_plus --enable_hci --no2bytes --tosleep 200000 --baudrate 115200 --patchram  /lib/firmware/brcm/BCM4345C5.hcd /dev/ttyS4 &`
+
+相比较于原wiki中的脚本内容，将原来的509改为了445，同时brcm_patchram_plus添加了执行路径
+
+![Uploading image-20240711230708359.png…]()
+
+![image-20240711230730292](https://github.com/user-attachments/assets/34c6e825-0ae4-4fc0-9f2b-9b394b4a1544)
+
+![image-20240711230854947](https://github.com/user-attachments/assets/51d6f1ae-a238-4cfd-a4ab-8bec2569580a)
+
+![image-20240711231031596](https://github.com/user-attachments/assets/2fd8b77b-cf3b-485c-ad5f-ab46b9113a9b)
+
+
+### ssh连接
+
+考虑到可能存在只有一套键鼠设备，或者想利用Windows进行更好的资料查询时，考虑使用ssh远程连接Meles。
+
+#### 查看ssh服务的状态
+
+```text
+sudo service ssh status
+```
+
+![img](https://pic1.zhimg.com/80/v2-ad888bc45fa0e4c88a81a1a9302a8c64_720w.webp)
+
+
+输入以下命令连接ssh
+
+```text
+ssh [username]@[IP address]
+```
+
+这里是“ssh debian@开发板的ip地址”（在终端输入 ip addr查看）
+
+
+![img](https://pic2.zhimg.com/80/v2-1c29836c44a889b7fadd6c32c3bbd6ed_720w.webp)
+
+
+**注意**
+
+SSH 是默认安装的。
+
+如果未安装 SSH 服务，可以使用以下命令进行安装：
+
+`sudo apt-get update`
+`sudo apt-get install ssh`
+
+如果 SSH 服务未启动或运行异常，请运行以下命令重新启动它：
+
+`sudo service sshd restart
+
+### VNC连接
+
+#### 安装vnc
+
+#### 
+
+```text
+sudo apt update
+sudo apt install x11vnc -y
+```
+
+验证安装
+
+```text
+x11vnc
+```
+
+成功显示
+
+![img](https://pic3.zhimg.com/80/v2-df7668ae7d0b051b2a627ebd1f6414d2_720w.webp)
+
+#### 设置开机启动
+
+##### 编写脚本
+
+```abap
+vim ~/vnc_startup.sh
+Meles目前自带vim
+```
+
+##### 脚本内容
+
+```text
+while true
+do
+x11vnc
+done
+```
+
+输入“：wq”保存退出
+
+##### 给文件添加权限
+
+```text
+chmod +x ~/vnc_startup.sh
+```
+
+##### 设置开机自启
+
+右键：application - settings - session and startup
+
+![img](https://pic4.zhimg.com/80/v2-01997ad1c29d81537dd08f2a0e894aeb_720w.webp)
+
+在页面的 application autostart 项添加 vnc 启动任务，**任务命令填写`/home/debian/vnc_startup.sh`**
+
+![img](https://pic4.zhimg.com/80/v2-8db0941ee63d4e59022a1eb853580a3b_720w.webp)
+
+![img](https://pic4.zhimg.com/80/v2-af3dca08ca73504e25fba714fd3d62b3_720w.webp)
+
+设置自动登录，可以避免每次开机通电都需要输入账号密码
+
+##### 编辑配置文件
+
+```text
+sudo vim  /etc/lightdm/lightdm.conf
+```
+
+编辑 `autologin-user=` 和 `autologin-in-background=false` 两行。
+
+取消注释，内容更改为
+
+```text
+autologin-user=debian
+autologin-in-background=True
+```
+
+![img](https://pic2.zhimg.com/80/v2-3b0533b7539ffc55ac96cc58da6501c1_720w.webp)
+
+
+保存退出。
+
+
+重启
+
+#### vnc客户端安装
+
+现在在windows机器上安装vnc客户端
+
+[[https://vnc-viewer.en.softonic.com/download](https://link.zhihu.com/?target=https%3A//vnc-viewer.en.softonic.com/download)](https://link.zhihu.com/?target=https%3A//vnc-viewer.en.softonic.com/download)
+
+Meles启动后，在其终端查询ip，查询命令
+
+```text
+ip addr
+```
+
+![img](https://pic2.zhimg.com/80/v2-b2f09a17d0b2967517b0eb958c7d2a29_720w.webp)
+
+
+启动vnc客户端，设置链接
+
+
