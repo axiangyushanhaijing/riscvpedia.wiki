@@ -385,7 +385,7 @@ sudo apt install python3.11
 下载 bootloader 到 8GB Meles。
 ![image](https://github.com/user-attachments/assets/7b653af8-6ad8-4a88-ac44-fa0ba562a9e3)
 
-#### 步骤 5: Meles 重新上电
+##### 步骤 5: Meles 重新上电
 Meles 重新上电后，蓝色 LED 应为常亮状态。
 
 
