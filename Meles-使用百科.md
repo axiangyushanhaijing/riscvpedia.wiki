@@ -30,7 +30,8 @@ Milk-V Meles 是一款信用卡大小的单板计算机（SBC）（也就是我�
 ![Meles硬件参数示意图](https://pic1.zhimg.com/80/v2-e144ffbc0b7b693cf4d1722660e0721c_720w.webp)
 
 其中数字点对应介绍如下图
-![img](https://pic4.zhimg.com/80/v2-dcdbde16f6c7a54004f639bb8cf1f767_720w.webp)
+
+![image](https://github.com/user-attachments/assets/599e80d8-a284-486e-a463-e220788e4bef)
 
 ![v1.2](https://pic3.zhimg.com/80/v2-decd3f82cae4633a2a3cb591f5d9c176_720w.webp)
 
@@ -842,7 +843,8 @@ sudo apt-get install firefox
 
 ![image-20240711205104533](https://github.com/user-attachments/assets/ae716d49-93f3-48f8-aebb-694028b8145d)
 
-![image-20240711210810883](https://github.com/user-attachments/assets/f7cf4aff-3217-45f1-a73f-4c5a5067b227)
+![image](https://github.com/user-attachments/assets/14a80e0c-832c-40f1-adb3-da3a89f78159)
+
 
 ### hunderbird体验
 
