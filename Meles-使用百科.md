@@ -785,7 +785,8 @@ scrot -s myimage.png
 
 #### Chromium体验
 
-![image-20240711161649238](C:\Users\96232\AppData\Roaming\Typora\typora-user-images\image-20240711161649238.png)
+
+![image-20240711161649238](https://github.com/user-attachments/assets/c246df9f-0ed9-4bc3-8bd2-661a5a9c406c)
 
 Meles内置了Chromium浏览器
 
