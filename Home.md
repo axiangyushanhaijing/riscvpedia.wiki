@@ -6,3 +6,11 @@ Welcome to the riscvpedia wiki!
 
 
 2、[硬件介绍](https://github.com/axiangyushanhaijing/riscvpedia/wiki/%E7%A1%AC%E4%BB%B6%E4%BB%8B%E7%BB%8D)
+
+3、[搭建工作环境-串口模式]()
+
+4、[镜像烧录]()
+
+5、[revyos之桌面应用体验]()
+
+6、[开发者体验]()
