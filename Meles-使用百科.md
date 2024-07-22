@@ -377,6 +377,83 @@ sudo apt install python3.11
 
 此时（2）代表打印的存储器列表。
 
+#### 步骤 3: 将镜像烧录软件下载到 SRAM
+
+![image](https://github.com/user-attachments/assets/19806097-289c-4b25-a360-a7fb2aeece4c)
+
+#### 步骤 4: 下载 Bootloader 到 SPI Nor Flash
+下载 bootloader 到 8GB Meles。
+![image](https://github.com/user-attachments/assets/7b653af8-6ad8-4a88-ac44-fa0ba562a9e3)
+
+#### 步骤 5: Meles 重新上电
+Meles 重新上电后，蓝色 LED 应为常亮状态。
+
+
+### 通过 Fastboot 为 SPI Nor Flash 烧写镜像
+若 SPI Nor Flash 中存在可用的固件，且 Meles 安装有 eMMC 模块，在 Soc 进入下载模式时，可以通过 Fastboot 的方式烧录镜像。
+
+因为 TH1520 芯片没有在 Windows 下的驱动程序，以下步骤均需要在 Ubuntu 系统下执行。
+
+#### 下载镜像和工具
+首先，您需要执行以下命令以安装 fastboot 实用程序
+```
+sudo apt-get install android-tools-adb
+sudo apt-get install fastboot
+```
+另外，您需要准备刷写使用的镜像文件。若您的开发板是 8GB 版本，则您需要下载 u-boot-with-spl-meles.bin。若您的开发板是 4GB 版本，则下载 u-boot-with-spl-meles-4g.bin。这些文件可以在[官方镜像](https://milkv.io/zh/docs/meles/resources-download/image)章节找到。
+
+写入镜像
+步骤 1: 启动 Meles 到下载模式
+Meles 关机并下电
+按住下载按钮
+插入 Type C 数据线让 Meles 上电
+松开下载按钮
+在 PC 端键入以下命令来查看设备:
+
+ `lsusb | grep T-HEAD`
+`sudo fastboot devices`
+![image](https://github.com/user-attachments/assets/d50aeb40-4904-4528-9462-a381240fe3aa)
+此时显示`????`为正常现象
+
+步骤 2: 写入镜像
+进入存放镜像文件的目录，执行下面的命令开始刷写：
+```
+fastboot flash ram u-boot-with-spl.bin
+fastboot reboot
+```
+#这里等待 3-5 秒让开发板重启
+`fastboot flash uboot u-boot-with-spl.bin`
+
+步骤 3: Meles 重新上电
+Meles 重新上电后，若系统正常，蓝色 LED 应为常亮状态。
+
+
+### eMMC镜像烧录
+前文介绍过SD卡烧录镜像，现在介绍吧如何烧录eMMC镜像。
+#### 必要准备
+Meles 和 Type C 数据线
+带有 Bootloader 的 SPI Nor Flash，并焊接在开发板上
+大于 16GB 的 eMMC 模块
+运行 Ubuntu 的PC/笔记本电脑/虚拟机--本文
+在开始刷写前，请您确保 SPI Nor Flash 中刷入了正确的固件。如果您不知道如何向 SPI Nor Flash 刷写固件，请您参考前文[安装镜像到 SPI Nor Flash]章节。
+
+#### 下载镜像和工具
+在向 eMMC 刷入镜像以前，您需要准备 fastboot 实用工具和相应的镜像文件。
+
+在 Ubuntu 操作系统中执行以下命令来安装 fastboot
+具体步骤在 前文[安装镜像到 SPI Nor Flash]章节已经介绍。
+sudo apt-get install android-tools-adb
+sudo apt-get install fastboot
+
+另外您需要下载以下的镜像文件
+
+u-boot-with-spl-meles.bin 或 u-boot-with-spl-meles-4g.bin
+boot-meles-xxxx_xxxx.ext4
+root-meles-xxxx_xxxx.ext4
+下载安装zstd，然后解压两个.ex4文件。
+
+其中第一项 u-boot 镜像需要根据您的开发板版本选择，若您的开发板是 8GB 版本，则您需要下载 u-boot-with-spl-meles.bin。若您的开发板是 4GB 版本，则下载 u-boot-with-spl-meles-4g.bin。这些文件可以在[官方镜像](https://milkv.io/zh/docs/meles/resources-download/image)章节找到。
+
 ## RevyOS 
 
 Meles RevyOS 是一个易于使用的桌面系统。在使用 Meles RevyOS 时，您会发现它在音频、视频、互联网、BT、AI等方面表现良好。
@@ -444,9 +521,9 @@ RevyOS 是一个基于Linux的操作系统，它以提供高度定制化和用�
 
 ![img](https://pic1.zhimg.com/80/v2-588e52cb433120c6a9ede022e825d4f4_720w.webp)
 
-
+编写一个脚本
 `vim bt_enable.sh`
-
+脚本内容
 ```text
 echo 509 > /sys/class/gpio/export
 echo out > /sys/class/gpio/gpio509/direction
@@ -478,27 +555,29 @@ chmod +x bt_enable.sh
 
 引入新的brcm_patchram_plus
 
-
+[[brcm_patchram_plus](file:///F:/%5Cweixin%5CWeChat%20Files%5Cwxid_ovklqsu438xr21%5CFileStorage%5CFile%5C2024-07%5Cbrcm_patchram_plus)](F:\weixin\WeChat Files\wxid_ovklqsu438xr21\FileStorage\File\2024-07\brcm_patchram_plus)
 
 对其赋予权限，并执行
 
-`sudo apt update
+```sudo apt update
 sudo apt upgrade
 
 chmod +x brcm_patchram_plus 
-./brcm_patchram_plus`
+./brcm_patchram_plus
+```
 
 修改原脚本
 
-`echo 445 > /sys/class/gpio/export
+```
+echo 445 > /sys/class/gpio/export
 echo out > /sys/class/gpio/gpio445/direction
 echo 0 > /sys/class/gpio/gpio445/value
 sleep 2
 echo 1 > /sys/class/gpio/gpio445/value
 sleep 1
 
-/home/debian/brcm_patchram_plus --enable_hci --no2bytes --tosleep 200000 --baudrate 115200 --patchram  /lib/firmware/brcm/BCM4345C5.hcd /dev/ttyS4 &`
-
+/home/debian/brcm_patchram_plus --enable_hci --no2bytes --tosleep 200000 --baudrate 115200 --patchram  /lib/firmware/brcm/BCM4345C5.hcd /dev/ttyS4 &
+```
 相比较于原wiki中的脚本内容，将原来的509改为了445，同时brcm_patchram_plus添加了执行路径
 
 ![Uploading image-20240711230708359.png…]()
@@ -541,13 +620,16 @@ SSH 是默认安装的。
 
 如果未安装 SSH 服务，可以使用以下命令进行安装：
 
-`sudo apt-get update`
-`sudo apt-get install ssh`
+```
+sudo apt-get update
+sudo apt-get install ssh
+```
 
 如果 SSH 服务未启动或运行异常，请运行以下命令重新启动它：
 
-`sudo service sshd restart
-
+```
+sudo service sshd restart
+```
 ### VNC连接
 
 #### 安装vnc
@@ -749,8 +831,9 @@ sudo apt-get install firefox
 
 安装
 
-`sudo apt-get install thunderbird`
-
+```
+sudo apt-get install thunderbird
+```
 ![image-20240711211155498](https://github.com/user-attachments/assets/97b68d98-8ddb-4c8a-9c2c-3aa22817bb49)
 
 
@@ -763,9 +846,9 @@ sudo apt-get install firefox
 
 ![image-20240711211644177](https://github.com/user-attachments/assets/fd4eb777-0e83-46e8-9124-47fb9ea8d17a)
 
-如果需要安装Python包，则使用：sudo apt install python3-XXX 
+如果需要安装Python包，则使用：`sudo apt install python3-XXX` 
 
-比如安装pyserial包：sudo apt install python3-serial 即可
+比如安装pyserial包：`sudo apt install python3-serial` 即可
 
 
 #### C/C++体验
@@ -942,17 +1025,18 @@ examples$ mpirun --oversubscribe -np 16 ring_cxx
 
 ### 下载编译box64
 
-`git clone https://github.com/ptitSeb/box64`
-`cd box64`
-`mkdir build`
+```
+git clone https://github.com/ptitSeb/box64
+cd box64
+mkdir build
 
-`cd build `
+cd build 
 
 cmake .. -D RV64=1 -D CMAKE_BUILD_TYPE=RelWithDebInfo
-`make -j4`  
-`sudo make install`
-`sudo systemctl restart systemd-binfmt`
-
+make -j4  
+sudo make install
+sudo systemctl restart systemd-binfmt
+```
 缺少cmake
 
 ![image-20240712143304681](https://github.com/user-attachments/assets/09e30b39-91ee-47af-934c-92df9255cd78)
@@ -970,9 +1054,9 @@ cmake .. -D RV64=1 -D CMAKE_BUILD_TYPE=RelWithDebInfo
  [[wps.zip](file:///F:/%5Cmilk-v%5Cwps.zip)](F:\milk-v\wps.zip) 
 
 解压
-
+```
 unzip  wps.zip
-
+```
 ### 执行
 
 进入/opt目录下
