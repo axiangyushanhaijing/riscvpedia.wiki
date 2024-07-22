@@ -20,7 +20,7 @@ Welcome to the riscvpedia wiki!
 
 简而言之，单片机是开发板中的一个核心组件，而开发板则是一个更广泛的平台，它可能包含单片机以及其他许多用于开发和测试的硬件资源。开发者可以使用开发板来开发基于单片机的应用程序。
 ### Meles简介
-Milk-V 系列产品是深圳群芯闪耀科技公司(^1)旗下产品。登录[[https://milkv.io/]]可以更好的了解Milk-V系列产品。
+Milk-V 系列产品是深圳群芯闪耀科技公司<sup>1</sup>旗下产品。登录 [[https://milkv.io/]] 可以更好的了解Milk-V系列产品。
 目前在官网 https://milkv.io/zh/meles#buy 给出了购买链接，遗憾的是显示已下架。
 目前该公司旗下共有Duo、Pioneer、Mars、Meles、Vega等五个系列产品。
 
