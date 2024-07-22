@@ -454,6 +454,18 @@ root-meles-xxxx_xxxx.ext4
 
 其中第一项 u-boot 镜像需要根据您的开发板版本选择，若您的开发板是 8GB 版本，则您需要下载 u-boot-with-spl-meles.bin。若您的开发板是 4GB 版本，则下载 u-boot-with-spl-meles-4g.bin。这些文件可以在[官方镜像](https://milkv.io/zh/docs/meles/resources-download/image)章节找到。
 
+#### 写入镜像
+首先将 eMMC 卡插入 Meles 背面的插槽。
+![image](https://github.com/user-attachments/assets/a6b3af70-8cf4-4ad4-9f9c-9eec99968f49)
+
+#### 然后执行以下步骤使 Meles 进入烧录模式：
+![image](https://github.com/user-attachments/assets/9aba3ee3-12a6-4b4f-a64b-bea13b394ee6)
+
+
+按住 Meles 下载按钮
+拔插一次 Type-C 数据线
+松开下载按钮
+
 ## RevyOS 
 
 Meles RevyOS 是一个易于使用的桌面系统。在使用 Meles RevyOS 时，您会发现它在音频、视频、互联网、BT、AI等方面表现良好。
