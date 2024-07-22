@@ -19,9 +19,9 @@ Welcome to the riscvpedia wiki!
 - 开发板可以基于不同的处理器架构，Meles就是基于RISC-V架构。
 
 简而言之，单片机是开发板中的一个核心组件，而开发板则是一个更广泛的平台，它可能包含单片机以及其他许多用于开发和测试的硬件资源。开发者可以使用开发板来开发基于单片机的应用程序。
-
-Milk-V 系列产品是深圳群芯闪耀科技公司[^1]旗下产品。登录[[https://milkv.io/](https://link.zhihu.com/?target=https%3A//milkv.io/)](https://link.zhihu.com/?target=https%3A//milkv.io/)可以更好的了解Milk-V系列产品。
-
+### Meles简介
+Milk-V 系列产品是深圳群芯闪耀科技公司(^1)旗下产品。登录[[https://milkv.io/](https://link.zhihu.com/?target=https%3A//milkv.io/)](https://link.zhihu.com/?target=https%3A//milkv.io/)可以更好的了解Milk-V系列产品。
+目前在官网 https://milkv.io/zh/meles#buy 给出了购买链接，遗憾的是显示已下架。
 目前该公司旗下共有Duo、Pioneer、Mars、Meles、Vega等五个系列产品。
 
 Milk-V Meles 是一款信用卡大小的单板计算机（SBC）（也就是我们常说的开发板），基于 TH1520 芯片构建.
@@ -32,7 +32,7 @@ Milk-V Meles 是一款信用卡大小的单板计算机（SBC）（也就是我�
 其中数字点对应介绍如下图
 ![img](https://pic4.zhimg.com/80/v2-dcdbde16f6c7a54004f639bb8cf1f767_720w.webp)
 
-![img](https://pic3.zhimg.com/80/v2-decd3f82cae4633a2a3cb591f5d9c176_720w.webp)
+![v1.2](https://pic3.zhimg.com/80/v2-decd3f82cae4633a2a3cb591f5d9c176_720w.webp)
 
 如图所示，对应了Meles的版本v1.2
 
@@ -104,31 +104,31 @@ Meles 中使用的 T-HEAD TH1520 SoC 是一款高性能处理器。
 
 ### 内存
 
-Meles 内存规格为 LPDDR4x 4266MT/s，提供 4GB / 8GB / 16GB 三个内存大小的版本选择。
+Meles内存规格为LPDDR4x 4266MT/s，提供4GB/8GB/16GB三个内存大小的版本选择。
 
 ### 网络
 
-Meles提供千兆以太网端口。从测试结果来看，最大带宽至少为 930 Mbits/sec。
+Meles提供千兆以太网端口。从测试结果来看，最大带宽至少为930Mbits/sec。
 
-### Micro SD Card 接口[]
+### Micro SD Card接口[]
 
 Micro SD 卡接口引脚定义如下所示。
 ![image](https://github.com/user-attachments/assets/1e7f6c69-f9a5-45d1-a7bc-edd994662776)
 
-### eMMC 接口 [^2]
+### eMMC接口[^2]
 
-高性能 eMMC 模块是 Meles 系统存储的最佳选择。目前Meles提供 8GB/16GB/32GB/64GB/128GB 的 eMMC 模块。
+高性能eMMC模块是Meles系统存储的最佳选择。目前Meles提供 8GB/16GB/32GB/64GB/128GB的eMMC模块。
 
-eMMC 插座引脚定义如下所示。
+eMMC插座引脚定义如下所示。
 ![image-20240710161429639](https://github.com/user-attachments/assets/48ae24af-a2ba-4bd0-a99a-d707b493ae6d)
 
 ### USB 接口
 
-Meles 有四个 USB-A 连接器。所有都是 USB 3.0 规格。它可以支持任何通用的 USB 电脑键盘和鼠标。它还可以与 USB 存储器、USB 到 MIDI 转换器以及几乎任何其他具有 USB 功能的设备/组件一起使用。
+Meles有四个USB-A连接器。所有都是USB 3.0规格。它可以支持任何通用的USB电脑键盘和鼠标。它还可以与USB存储器、USB到MIDI转换器以及几乎任何其他具有USB功能的设备/组件一起使用。
 
-### HDMI 接口[^3]
+### HDMI接口[^3]
 
-Meles配备了一个HDMI连接器。支持的最大分辨率为 4k@60Hz，任何 HDMI 显示器都可以作为 Meles 的显示器。
+Meles配备了一个HDMI连接器。支持的最大分辨率为 4k@60Hz，任何HDMI显示器都可以作为Meles的显示器。
  
 HDMI 接口引脚定义如下所示。
 ![image-20240710161514145](https://github.com/user-attachments/assets/4413ba00-76f9-4846-ad9e-1c28a062fc5a)
@@ -203,15 +203,15 @@ Meles 配备 40pin GPIO 接口，与市面上大多数传感器应用接口兼�
 
 #### 使用串口终端[](https://milkv.io/zh/docs/meles/getting-started/setup#使用串口终端)
 
-#### USB 转 TTL 串口模块[](https://milkv.io/zh/docs/meles/getting-started/setup#usb-转-ttl-串口模块)
+#### USB转TTL串口模块[](https://milkv.io/zh/docs/meles/getting-started/setup#usb-转-ttl-串口模块)
 
-USB 串口模块的引脚定义如下：
+USB串口模块的引脚定义如下：
 
 给出常见的两种种串口模块示意图
 
 ![image-20240717222143135](https://github.com/user-attachments/assets/95ac170b-237b-47a6-a5fa-002ef5344b88)
 
-根据下表连接 USB 串口模块和 Meles，不要连接红线
+根据下表连接USB串口模块和Meles，不要连接红线
 
 | Milk-V Meles |<--->|USB串口模块|
 |-----|----| -----|
@@ -226,6 +226,9 @@ USB 串口模块的引脚定义如下：
 
 注意该模块没有集成线路，需要开发者通过杜邦线将串口模块与开发板相连。
 
+![57363fbb9299ba8695e826af25a2aaec(1](https://github.com/user-attachments/assets/9cdb6824-9717-417a-b509-7096e514d57c)
+
+
 烧录有两种形式，eMMC口烧录和SD卡烧录。
 
 ### SD卡烧录
@@ -233,7 +236,7 @@ USB 串口模块的引脚定义如下：
 #### 前期准备
 
 - Meles 和电源适配器--此处建议使用电脑电源
-- 带有 Bootloader 的 SPI Nor Flash，并焊接在开发板上s
+- 带有 Bootloader 的 SPI Nor Flash，并焊接在开发板上
 - 大于16GB，等级 class10 或更高的 MicroSD 卡、读卡器
 - 运行 Windows、Linux 或 MacOS 的PC/笔记本电脑
 
@@ -241,10 +244,10 @@ USB 串口模块的引脚定义如下：
 
 #### 安装烧录工具
 
-从 Balena 官网获取烧录工具 BalenaEtcher，https://etcher.balena.io/
+从Balena官网获取烧录工具BalenaEtcher，https://etcher.balena.io/
 ![img](https://pic3.zhimg.com/80/v2-f07423aaaaf77893ee689170d013c8b2_720w.webp)
 
-从 GitHub 获取解压工具 7-Zip，https://github.com/mcmilk/7-Zip
+从GitHub获取解压工具7-Zip，https://github.com/mcmilk/7-Zip
 
 #### 下载镜像
 
@@ -399,7 +402,7 @@ RevyOS 是一个基于Linux的操作系统，它以提供高度定制化和用�
 
 ![img](https://pic1.zhimg.com/80/v2-2154df48aa06bc1584c49f9708efeb18_720w.webp)
 
-**注意**：reboot命令效果暂时无法体现（长达5分钟时间没有看到重启
+**注意**：reboot命令效果暂时无法体现(长达5分钟时间没有看到重启)
 
 ### 网络连接
 
@@ -475,7 +478,7 @@ chmod +x bt_enable.sh
 
 引入新的brcm_patchram_plus
 
- [[brcm_patchram_plus(1)](file:///F:/%5Cweixin%5CWeChat%20Files%5Cwxid_ovklqsu438xr21%5CFileStorage%5CFile%5C2024-07%5Cbrcm_patchram_plus(1))](F:\weixin\WeChat Files\wxid_ovklqsu438xr21\FileStorage\File\2024-07\brcm_patchram_plus(1)) 
+
 
 对其赋予权限，并执行
 
