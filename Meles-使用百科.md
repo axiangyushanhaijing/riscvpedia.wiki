@@ -549,7 +549,7 @@ chmod +x bt_enable.sh
 
 第二个报错暂未解决。
 
-#### 解决办法：
+**解决办法**：
 
 **前提：当前revyos版本**5.10.113
 
@@ -589,7 +589,7 @@ sleep 1
 ![image-20240711231031596](https://github.com/user-attachments/assets/2fd8b77b-cf3b-485c-ad5f-ab46b9113a9b)
 
 
-### ssh连接
+#### ssh连接
 
 考虑到可能存在只有一套键鼠设备，或者想利用Windows进行更好的资料查询时，考虑使用ssh远程连接Meles。
 
@@ -653,14 +653,14 @@ x11vnc
 
 #### 设置开机启动
 
-##### 编写脚本
+#### 编写脚本
 
 ```abap
 vim ~/vnc_startup.sh
 Meles目前自带vim
 ```
 
-##### 脚本内容
+#### 脚本内容
 
 ```text
 while true
@@ -671,13 +671,13 @@ done
 
 输入“：wq”保存退出
 
-##### 给文件添加权限
+#### 给文件添加权限
 
 ```text
 chmod +x ~/vnc_startup.sh
 ```
 
-##### 设置开机自启
+#### 设置开机自启
 
 右键：application - settings - session and startup
 
@@ -691,7 +691,7 @@ chmod +x ~/vnc_startup.sh
 
 设置自动登录，可以避免每次开机通电都需要输入账号密码
 
-##### 编辑配置文件
+#### 编辑配置文件
 
 ```text
 sudo vim  /etc/lightdm/lightdm.conf
