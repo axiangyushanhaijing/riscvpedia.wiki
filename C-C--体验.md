@@ -24,7 +24,7 @@ int main()
 }
 ```
 
-##### 编译执行
+#### 编译执行
 
 ```text
 gcc -g hello.c -o hello
