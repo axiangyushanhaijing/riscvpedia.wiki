@@ -377,11 +377,11 @@ sudo apt install python3.11
 
 此时（2）代表打印的存储器列表。
 
-#### 步骤 3: 将镜像烧录软件下载到 SRAM
+##### 步骤 3: 将镜像烧录软件下载到 SRAM
 
 ![image](https://github.com/user-attachments/assets/19806097-289c-4b25-a360-a7fb2aeece4c)
 
-#### 步骤 4: 下载 Bootloader 到 SPI Nor Flash
+##### 步骤 4: 下载 Bootloader 到 SPI Nor Flash
 下载 bootloader 到 8GB Meles。
 ![image](https://github.com/user-attachments/assets/7b653af8-6ad8-4a88-ac44-fa0ba562a9e3)
 
@@ -458,7 +458,10 @@ root-meles-xxxx_xxxx.ext4
 首先将 eMMC 卡插入 Meles 背面的插槽。
 ![image](https://github.com/user-attachments/assets/a6b3af70-8cf4-4ad4-9f9c-9eec99968f49)
 
-#### 然后执行以下步骤使 Meles 进入烧录模式：
+#### 开始烧录
+- 按住 Meles 下载按钮
+- 拔插一次 Type-C 数据线
+- 松开下载按钮
 ![image](https://github.com/user-attachments/assets/9aba3ee3-12a6-4b4f-a64b-bea13b394ee6)
 
 
