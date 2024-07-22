@@ -322,7 +322,7 @@ sudo apt install python3.11
 
 ` wget https://github.com/milkv-meles/thead-bin/raw/main/image-writer/iw-single-line.bin`
 
-下载镜像--对应官方镜像资料：[[20240601](https://mirror.iscas.ac.cn/revyos/extra/images/meles/20240601/)](https://mirror.iscas.ac.cn/revyos/extra/images/meles/20240601/)
+下载镜像--对应官方镜像资料：[[20240601](https://mirror.iscas.ac.cn/revyos/extra/images/meles/20240601/)]
 
 8g版meles对应镜像
 
@@ -511,7 +511,9 @@ RevyOS 是一个基于Linux的操作系统，它以提供高度定制化和用�
 ### WiFi连接
 
 - 单击右上角的图标以查看无线网络
-![image-20240711153136645](C:\Users\96232\AppData\Roaming\Typora\typora-user-images\image-20240711153136645.png)
+
+![image-20240711153136645](https://github.com/user-attachments/assets/cc2851f8-14bd-4ff3-a7fb-090fbb372be3)
+
 
 点击连接
 
@@ -520,7 +522,7 @@ RevyOS 是一个基于Linux的操作系统，它以提供高度定制化和用�
 
 选择“Available networks”，选中所需要的连接的WiFi。输入密码
 
-![image-20240711152752104](C:\Users\96232\AppData\Roaming\Typora\typora-user-images\image-20240711152752104.png)
+![image-20240711152752104](https://github.com/user-attachments/assets/696b5a9b-7afc-4c52-a76d-69c159552f9c)
 
 ![image-20240711153000881](https://github.com/user-attachments/assets/dbfb8ac8-05e1-4f3d-8787-21fd6d2c2ca2)
 
@@ -595,7 +597,7 @@ sleep 1
 ```
 相比较于原wiki中的脚本内容，将原来的509改为了445，同时brcm_patchram_plus添加了执行路径
 
-![Uploading image-20240711230708359.png…]()
+![image-20240711230708359](https://github.com/user-attachments/assets/d995222d-3983-40ec-8d28-d7a20365eeb5)
 
 ![image-20240711230730292](https://github.com/user-attachments/assets/34c6e825-0ae4-4fc0-9f2b-9b394b4a1544)
 
