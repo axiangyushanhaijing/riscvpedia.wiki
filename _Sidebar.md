@@ -1,6 +1,6 @@
 Welcome to the riscvpedia wiki!
 
-[主页](home)
+[Meles](home)
 
 # 简介
 * [前言](https://github.com/axiangyushanhaijing/riscvpedia/wiki/%E5%89%8D%E8%A8%80)
