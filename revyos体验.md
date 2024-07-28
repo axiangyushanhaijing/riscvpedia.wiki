@@ -264,7 +264,7 @@ autologin-in-background=True
 
 现在在windows机器上安装vnc客户端
 
-[[https://vnc-viewer.en.softonic.com/download](https://link.zhihu.com/?target=https%3A//vnc-viewer.en.softonic.com/download)](https://link.zhihu.com/?target=https%3A//vnc-viewer.en.softonic.com/download)
+[[https://vnc-viewer.en.softonic.com/download]]
 
 Meles启动后，在其终端查询ip，查询命令
 
@@ -272,10 +272,13 @@ Meles启动后，在其终端查询ip，查询命令
 ip addr
 ```
 
-![img](https://pic2.zhimg.com/80/v2-b2f09a17d0b2967517b0eb958c7d2a29_720w.webp)
+![image](https://github.com/user-attachments/assets/30063b7a-e2c8-4913-8225-0809b9279e99)
 
 
 启动vnc客户端，设置链接
+
+![image](https://github.com/user-attachments/assets/b2b146a6-1f34-4099-a3f3-3ec9a7ea89c3)
+
 
 ![img](https://pic4.zhimg.com/80/v2-e3d08a5dd0546c7a1b2953cc932a9ffb_720w.webp)
 
