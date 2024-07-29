@@ -62,11 +62,14 @@ deactivate
 2.0.82 
 ```
 
-下载烧录软件
+![yoctools](https://github.com/user-attachments/assets/5eaedc83-76de-4a33-ab14-3f9056ac6322)
+
+
+#### 下载烧录软件
 
 ` wget https://github.com/milkv-meles/thead-bin/raw/main/image-writer/iw-single-line.bin`
 
-下载镜像--对应官方镜像资料：[[20240601](https://mirror.iscas.ac.cn/revyos/extra/images/meles/20240601/)]
+#### 下载镜像--对应官方镜像资料：[[20240601](https://mirror.iscas.ac.cn/revyos/extra/images/meles/20240601/)]
 
 8g版meles对应镜像
 
@@ -76,7 +79,7 @@ deactivate
 
 `wget https://mirror.iscas.ac.cn/revyos/extra/images/meles/20240601/u-boot-with-spl-meles-4g.bin`
 
-下载zero镜像
+#### 下载zero镜像
 
 `wget https://github.com/milkv-meles/thead-bin/raw/main/image-writer/zero-1m.img`
 
@@ -84,7 +87,7 @@ deactivate
 
 ##### 步骤 1： 使用 cct 工具检查可用设备
 
-下载cct工具
+#### 下载cct工具
 
 `sudo apt install cct`
 
@@ -94,7 +97,7 @@ deactivate
 
 `sudo cct list -u /dev/ttyUSB0`
 
-需要注意：cct的路径需要事先查询，其次/dev/ttyUSB0只是常规的对应设备名称，并不是标准情况，需要具体查询。
+**需要注意**：cct的路径需要事先查询，其次/dev/ttyUSB0只是常规的对应设备名称，并不是标准情况，需要具体查询。
 
 查询方式：
 
@@ -125,12 +128,14 @@ deactivate
 
 ##### 步骤 3: 将镜像烧录软件下载到 SRAM
 
-![image](https://github.com/user-attachments/assets/19806097-289c-4b25-a360-a7fb2aeece4c)
+
+![SARM](https://github.com/user-attachments/assets/841efdbd-33c5-4da5-9453-5fe8e82e21f3)
 
 ##### 步骤 4: 下载 Bootloader 到 SPI Nor Flash
 下载 bootloader 到 8GB Meles。
 
-![image](https://github.com/user-attachments/assets/7b653af8-6ad8-4a88-ac44-fa0ba562a9e3)
+
+![bootloader](https://github.com/user-attachments/assets/725d441c-0d25-471f-893c-0fc0280f941e)
 
 ##### 步骤 5: Meles 重新上电
 Meles 重新上电后，蓝色 LED 应为常亮状态。
