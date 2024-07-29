@@ -25,3 +25,5 @@ Welcome to the riscvpedia wiki!
 * [C程序体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/C%E7%A8%8B%E5%BA%8F%E4%BD%93%E9%AA%8C)
 
 * [WPS体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/WPS%E4%BD%93%E9%AA%8C)
+
+* [OpenJDK体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/OpenJDK%E4%BD%93%E9%AA%8C)
