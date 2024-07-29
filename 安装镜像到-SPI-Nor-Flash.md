@@ -149,9 +149,8 @@ sudo apt-get install fastboot
 ```
 另外，您需要准备刷写使用的镜像文件。若您的开发板是 8GB 版本，则您需要下载 u-boot-with-spl-meles.bin。若您的开发板是 4GB 版本，则下载 u-boot-with-spl-meles-4g.bin。这些文件可以在[官方镜像](https://milkv.io/zh/docs/meles/resources-download/image)章节找到。
 
-写入镜像
-步骤 1: 
-启动 Meles 到下载模式
+### 写入镜像
+#### 步骤 1: 启动 Meles 到下载模式
 * Meles 关机并下电
 * 按住下载按钮
 * 插入 Type C 数据线让 Meles 上电
@@ -164,14 +163,32 @@ sudo apt-get install fastboot
 ![image](https://github.com/user-attachments/assets/d50aeb40-4904-4528-9462-a381240fe3aa)
 此时显示`????`为正常现象
 
-步骤 2: 写入镜像
+#### 步骤 2: 写入镜像
 进入存放镜像文件的目录，执行下面的命令开始刷写：
 ```
-fastboot flash ram u-boot-with-spl.bin
-fastboot reboot
+sudo fastboot flash ram u-boot-with-spl.bin
+sudo fastboot reboot
 ```
-#这里等待 3-5 秒让开发板重启
-`fastboot flash uboot u-boot-with-spl.bin`
 
-步骤 3: Meles 重新上电
+![fastboot](https://github.com/user-attachments/assets/b39bc9d8-be22-4de0-bccf-1e8c82d9617b)
+
+
+![reboot](https://github.com/user-attachments/assets/1ced5068-952d-4d1a-abbe-5a6829ddc88f)
+
+
+**注意**：此处区别于官网wiki，在Linux PC下，需要加sudo，否则
+
+
+![1c1741ad3903de2f5f1bcb64bd56583](https://github.com/user-attachments/assets/7c2b09bd-210d-4466-9278-9d0283a74f8e)
+
+
+这里等待 3-5 秒让开发板重启
+
+`sudo fastboot flash uboot u-boot-with-spl.bin`
+
+
+![falsh-uboot](https://github.com/user-attachments/assets/c3711086-b2bb-4e82-bc14-f2908682c7a9)
+
+
+#### 步骤 3: Meles 重新上电
 Meles 重新上电后，若系统正常，蓝色 LED 应为常亮状态。
