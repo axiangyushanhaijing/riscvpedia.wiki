@@ -13,6 +13,8 @@ Welcome to the riscvpedia wiki!
 
 * [安装镜像到 SPI Nor Flash](https://github.com/axiangyushanhaijing/riscvpedia/wiki/%E5%AE%89%E8%A3%85%E9%95%9C%E5%83%8F%E5%88%B0-SPI-Nor-Flash)
 
+* [擦除 SPI Nor Flash](https://github.com/axiangyushanhaijing/riscvpedia/wiki/%E6%93%A6%E9%99%A4-SPI-Nor-Flash)
+
 * [eMMC镜像烧录](https://github.com/axiangyushanhaijing/riscvpedia/wiki/eMMC%E9%95%9C%E5%83%8F%E7%83%A7%E5%BD%95)
 # 应用体验
 * [revyos体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/revyos%E4%BD%93%E9%AA%8C)
