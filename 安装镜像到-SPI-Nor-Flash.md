@@ -42,6 +42,26 @@ sudo apt update
 sudo apt install python3.11
 
 ```
+#### 创建虚拟环境
+也就是说，我们需要使用 /path/to/python3.11 来运行 python 3.11。开始我们的 venv 创建：
+```
+# 创建名为 yoctools 的虚拟环境
+/path/to/python3.11 -m venv yoctools
+# 进入虚拟环境
+source yoctools/bin/activate
+# 运行一下 python 看看版本是不是 3.11
+# 退出虚拟环境
+deactivate
+```
+#### 安装yoctools
+在测试没有问题之后，我们开始安装 yoctools:
+```
+(yoctools) $ pip install yoctools -U
+# 一些输出
+(yoctools) $ yoc --version
+2.0.82 
+```
+
 下载烧录软件
 
 ` wget https://github.com/milkv-meles/thead-bin/raw/main/image-writer/iw-single-line.bin`
@@ -84,12 +104,6 @@ sudo apt install python3.11
 
 可以通过插拔串口模块，确定对应的设备名称。
 
-![image-20240717221321273](https://github.com/user-attachments/assets/d18c516c-2f38-4ffa-b1a3-0507d54ebacb)
-
-此处输出的日志 （1）“Wait ......” 代表 cct 程序正在等待 Meles 响应，而 Meles 只会在进入到下载模式的瞬间相应。
-
-不要关闭终端，并忽略打印的日志并直接前往步骤 2。
-
 ##### 步骤 2: 启动 Meles 到下载模式
 
 - Meles 关机并下电
@@ -99,7 +113,15 @@ sudo apt install python3.11
 - 松开下载按钮
 - 检查设备
 
+
+![image-20240717221321273](https://github.com/user-attachments/assets/d18c516c-2f38-4ffa-b1a3-0507d54ebacb)
+
+此处输出的日志 （1）“Wait ......” 代表 cct 程序正在等待 Meles 响应，而 Meles 只会在进入到下载模式的瞬间相应。
 此时（2）代表打印的存储器列表。
+
+不要关闭终端，并忽略打印的日志并直接前往步骤 2。
+
+
 
 ##### 步骤 3: 将镜像烧录软件下载到 SRAM
 
@@ -128,11 +150,12 @@ sudo apt-get install fastboot
 另外，您需要准备刷写使用的镜像文件。若您的开发板是 8GB 版本，则您需要下载 u-boot-with-spl-meles.bin。若您的开发板是 4GB 版本，则下载 u-boot-with-spl-meles-4g.bin。这些文件可以在[官方镜像](https://milkv.io/zh/docs/meles/resources-download/image)章节找到。
 
 写入镜像
-步骤 1: 启动 Meles 到下载模式
-Meles 关机并下电
-按住下载按钮
-插入 Type C 数据线让 Meles 上电
-松开下载按钮
+步骤 1: 
+启动 Meles 到下载模式
+* Meles 关机并下电
+* 按住下载按钮
+* 插入 Type C 数据线让 Meles 上电
+* 松开下载按钮
 在 PC 端键入以下命令来查看设备:
 
  `lsusb | grep T-HEAD`
