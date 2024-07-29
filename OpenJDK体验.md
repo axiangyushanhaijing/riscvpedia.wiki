@@ -6,11 +6,18 @@
 ```
 
 * 下载bootJDK
+
 可以直接下载riscv64的jdk11作为bootjdk：[riscv64-jdk11](https://builds.shipilev.net/openjdk-jdk11-riscv/)
+
+`wget https://builds.shipilev.net/openjdk-jdk11-riscv/openjdk-jdk11-riscv-linux-riscv64-server.tar.xz`
+
+
 * 解压
+
 `tar -xf xxx.tar.xz`
 
 * clone bishengJDK源码
+
 `git clone -b risc-v https://gitee.com/openeuler/bishengjdk-11.git`
 
 
