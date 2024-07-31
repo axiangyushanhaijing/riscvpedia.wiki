@@ -30,6 +30,5 @@ Welcome to the riscvpedia wiki!
 * [WPS体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/WPS%E4%BD%93%E9%AA%8C)
 
 * [OpenJDK体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/OpenJDK%E4%BD%93%E9%AA%8C)
-
 # 致谢
 [致谢](https://github.com/axiangyushanhaijing/riscvpedia/wiki/%E8%87%B4%E8%B0%A2)
