@@ -27,7 +27,7 @@ Welcome to the riscvpedia wiki!
 * [WPS体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/WPS%E4%BD%93%E9%AA%8C)
 
 * [OpenJDK体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/OpenJDK%E4%BD%93%E9%AA%8C)
-# 致谢
+# 参考文献
 * [RISC-V公测平台发布：如何在SG2042上玩转OpenMPI](https://mp.weixin.qq.com/s?__biz=Mzg2MjUzNDU2OQ==&mid=2247486060&idx=1&sn=f933ee62fc4f64856c533425134e2d43&chksm=ce0724aaf970adbc97ef659d635978176350a8b05e7860c8edf184bc21a314d80d39e5cb3179&scene=21#wechat_redirect)
 
 * [实操第二课：玩转Meles](https://zhuanlan.zhihu.com/p/706859329)
