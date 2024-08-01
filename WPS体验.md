@@ -28,7 +28,7 @@ sudo systemctl restart systemd-binfmt
 
 从wins拷贝wps（此处是后期补充完整的wps）
 
- [[wps.zip](file:///F:/%5Cmilk-v%5Cwps.zip)](F:\milk-v\wps.zip) 
+[wps.zip](https://github.com/axiangyushanhaijing/riscvpedia/tree/main/wps)
 
 解压
 ```
