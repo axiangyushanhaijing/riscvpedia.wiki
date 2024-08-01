@@ -14,7 +14,7 @@ OpenMPI还提供了一些高级功能，如动态进程管理、进程互操作�
 
 总之，OpenMPI是一个功能强大的并行计算库，可以帮助用户更好地利用集群计算资源进行并行计算。它是科学计算和大规模数据处理领域的重要工具，被广泛应用于各种科学研究和工程实践中。
 
-OpenMPI官网：[[https://www.open-mpi.org](https://link.zhihu.com/?target=https%3A//www.open-mpi.org)](https://link.zhihu.com/?target=https%3A//www.open-mpi.org)
+OpenMPI官网：https://www.open-mpi.org
 
 
 
