@@ -11,8 +11,7 @@ CoreMark测试结果通常被用来作为CPU性能的参考，可以帮助开发
 ### 获取源码
 EEMBC将CoreMark源码托管在GitHub上，可以访问以下链接获得源码；也可以通过git命令下载到本地。
 
-https://github.com/eembc/coremark
-参考连接进行编译构建
+参考链接 https://github.com/eembc/coremark 进行编译构建
 
 ```
 git clone https://github.com/eembc/coremark.git
