@@ -27,6 +27,8 @@ Welcome to the riscvpedia wiki!
 * [WPS体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/WPS%E4%BD%93%E9%AA%8C)
 
 * [OpenJDK体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/OpenJDK%E4%BD%93%E9%AA%8C)
+
+* [KODI体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/KODI%E4%BD%93%E9%AA%8C)
 # 性能测试
 
 * [Unixbench体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/UnixBench-%E4%BD%93%E9%AA%8C) 
