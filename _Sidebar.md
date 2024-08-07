@@ -20,6 +20,8 @@ Welcome to the riscvpedia wiki!
 * [revyos体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/revyos%E4%BD%93%E9%AA%8C)
 
 * [桌面应用体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/%E6%A1%8C%E9%9D%A2%E5%BA%94%E7%94%A8%E4%BD%93%E9%AA%8C)
+
+* [GStreamer体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/GStreamer%E4%BD%93%E9%AA%8C)
 # 开发者体验
 * [python体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/python%E4%BD%93%E9%AA%8C)
 
