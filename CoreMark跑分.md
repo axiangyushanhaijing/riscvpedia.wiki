@@ -1,5 +1,11 @@
 ## 前言
 
+CoreMark是一款由嵌入式微处理器基准测试联盟（EEMBC）的Shay Gla-On在2009年提出的基准测试程序，旨在提供一种测试单核处理器核心性能的方法。它被设计为小巧、易于移植和理解，并且能够提供单一数字基准分数来衡量性能，已成为嵌入式CPU行业公认的性能测试标准之一。
+
+CoreMark的测试标准基于单位时间内运行的CoreMark程序的次数，以CoreMark/MHz为单位，数值越大表示性能越好 。它包含多种计算任务，如浮点数、整数、缓存和内存等测试，通过这些任务来评估CPU性能。
+
+CoreMark测试结果通常被用来作为CPU性能的参考，可以帮助开发人员和系统管理员评估不同处理器和系统的性能，比较不同处理器之间的性能差异。EEMBC官网上已经上传了多款型号微控制器的CoreMark跑分结果，可以进行比较。
+
 ## 下载构建CoreMark
 
 ### 获取源码
@@ -32,17 +38,9 @@ make
 
 ## 结果
 
-* 单核结果
-```
-debian@revyos-meles:~/coremark$ ./coremark.exe
-2K performance run parameters for coremark.
-CoreMark Size    : 666
-Total ticks      : 13162
-Total time (secs): 13.162000
-
-## 结果
 
 * 单核结果
+
 ```
 debian@revyos-meles:~/coremark$ ./coremark.exe
 2K performance run parameters for coremark.
@@ -67,9 +65,11 @@ seedcrc          : 0xe9f5
 Correct operation validated. See README.md for run and reporting rules.
 CoreMark 1.0 : 8357.392494 / GCC13.2.0 -O2 -DMULTITHREAD=1 -DUSE_PTHREAD  -lrt / Heap
 ```
+
 得分：8357.392494
 
 * 多核-4核
+
 ```
 debian@revyos-meles:~/coremark$ ./coremark.exe
 2K performance run parameters for coremark.
