@@ -28,7 +28,7 @@
  --with-boot-jdk=/home/debian/Desktop/jdk
 ```
 
-耗时较久
+耗时较久,最终耗时86min。
 
 ![time-jdk](https://github.com/user-attachments/assets/5152568e-1dfd-40ca-a06c-46cfeed29118)
 
