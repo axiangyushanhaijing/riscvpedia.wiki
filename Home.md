@@ -40,6 +40,8 @@ Welcome to the riscvpedia wiki!
 * [ExCALIBUR体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/ExCALIBUR%E4%BD%93%E9%AA%8C)
 
 * [RAJA性能套件体验](https://github.com/axiangyushanhaijing/riscvpedia/wiki/RAJA%E6%80%A7%E8%83%BD%E5%A5%97%E4%BB%B6%E4%BD%93%E9%AA%8C)
+
+* [sombrero](https://github.com/axiangyushanhaijing/riscvpedia/wiki/sombrero%E4%BD%93%E9%AA%8C)
 # 参考指导
 * [RISC-V公测平台发布：如何在SG2042上玩转OpenMPI](https://mp.weixin.qq.com/s?__biz=Mzg2MjUzNDU2OQ==&mid=2247486060&idx=1&sn=f933ee62fc4f64856c533425134e2d43&chksm=ce0724aaf970adbc97ef659d635978176350a8b05e7860c8edf184bc21a314d80d39e5cb3179&scene=21#wechat_redirect)
 
